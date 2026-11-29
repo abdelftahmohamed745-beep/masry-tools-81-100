@@ -1,0 +1,112 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>📝 صانع الاختبارات</title><meta name="description" content="اعمل اختبار اختياري وشاركه برابط واحد"><meta name="theme-color" content="#130a1a"><meta property="og:title" content="صانع الاختبارات"><meta property="og:description" content="اعمل اختبار اختياري وشاركه برابط واحد"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#0b1020;--bg2:#121933;--card:#171f3d;--card2:#1d2749;--line:#2a3560;--tx:#eef1ff;--mut:#9aa6d6;--ac:#6c8cff;--ac2:#a78bfa;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--r:18px;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent),radial-gradient(900px 500px at -10% 10%,color-mix(in srgb,var(--ac2) 16%,transparent),transparent),var(--bg);color:var(--tx);min-height:100vh;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+.logo{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent)}
+header.top h1{font-size:20px;margin:0;font-weight:800;line-height:1.3}
+header.top p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.back{margin-inline-start:auto;flex:none;color:var(--mut);text-decoration:none;font-size:12.5px;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.back:hover{color:var(--tx);border-color:var(--ac)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.g2.keep{grid-template-columns:1fr 1fr}.g3.keep{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#0e1530;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border .15s,box-shadow .15s;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 25%,transparent)}
+input::placeholder,textarea::placeholder{color:#5d6aa0}
+textarea{resize:vertical;min-height:100px}
+input[type=range]{padding:0;min-height:30px;accent-color:var(--ac)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--ac)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa6d6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:34px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 18px;min-height:46px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.sec{background:transparent;color:var(--tx);border:1.5px solid var(--line);box-shadow:none}
+.btn.sec:hover{border-color:var(--ac)}
+.btn.bad{background:linear-gradient(135deg,#f43f5e,#fb7185);box-shadow:none}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.stat{background:#0e1530;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat small{display:block;color:var(--mut);font-size:12.5px}
+.stat b{font-size:22px;font-weight:800;direction:ltr;unicode-bidi:plaintext;display:inline-block}
+.stat.big{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,#0e1530),color-mix(in srgb,var(--ac2) 22%,#0e1530));border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
+.stat.big b{font-size:30px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+.tabs{display:flex;gap:6px;background:#0e1530;border:1px solid var(--line);padding:4px;border-radius:14px;margin-bottom:14px;overflow:auto}
+.tabs button{flex:1;white-space:nowrap;font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--mut);padding:9px 12px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12.5px;position:sticky;top:0;background:var(--card2)}
+td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:420px;border-radius:12px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.bar{height:10px;border-radius:99px;background:#0e1530;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:92vw;width:440px}
+dialog::backdrop{background:rgba(5,8,20,.7);backdrop-filter:blur(4px)}
+footer.f{text-align:center;color:#5d6aa0;font-size:12px;margin-top:24px}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc;background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:fd .4s ease both}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+img.emoji{height:1.15em;width:1.15em;vertical-align:-.2em;margin:0 .04em;display:inline-block}
+:root{--ac:#e879f9;--ac2:#818cf8;--bg:#130a1a}</style></head><body data-id="100"><script>const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const num=v=>{v=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬,\s]/g,'');const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const egp=(n,d=0)=>fmt(n,d)+' ج.م';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='p'+(document.body.dataset.id||'x');
+const store={get:(k,d)=>{if(location.search.includes('demo')&&window.DEMO&&k in window.DEMO)return window.DEMO[k];try{const v=localStorage.getItem(KEY+':'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}};
+let _t;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(_t);_t=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('تم النسخ ✓')}
+function download(name,content,type='text/plain'){const b=new Blob(['\ufeff'+content],{type:type+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function tabs(el,cb){$$('button',el).forEach(b=>b.onclick=()=>{$$('button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.t)})}
+function bindInputs(root,fn){$$('input,select,textarea',root).forEach(i=>i.addEventListener('input',fn))}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function today(){return ymd(new Date())}
+</script><div class="wrap fade"><header class="top"><div class="logo">📝</div><div><h1>صانع الاختبارات</h1><p>اعمل اختبار اختياري وشاركه برابط واحد</p></div><a class="back noprint" href="../">كل الأدوات</a></header>
+<div class="tabs" id="tb"><button data-t="mk" class="on">✍️ اعمل اختبار</button><button data-t="tk">▶️ حل اختبار</button></div>
+<div id="v"></div>
+<style>.qb{background:#0e1530;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}.op{display:flex;align-items:center;gap:8px;margin-bottom:6px}.op input[type=text]{min-height:40px;padding:6px 10px;font-size:15px}.ch{display:block;width:100%;text-align:right;font:inherit;font-weight:600;font-size:16px;color:var(--tx);background:#0e1530;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:.15s}.ch:hover{border-color:var(--ac)}.ch.ok{border-color:var(--ok);background:rgba(52,211,153,.15)}.ch.no{border-color:var(--bad);background:rgba(251,113,133,.15)}</style>
+<script>
+window.DEMO={q:{title:'اختبار ثقافة عامة',qs:[{q:'ما هي عاصمة مصر؟',o:['القاهرة','الإسكندرية','الجيزة','أسوان'],a:0},{q:'كم عدد أيام السنة الميلادية العادية؟',o:['360','365','366','354'],a:1},{q:'أطول نهر في مصر؟',o:['نهر النيل','نهر الفرات','نهر الأمازون','نهر دجلة'],a:0},{q:'ناتج 8 × 7؟',o:['54','56','58','64'],a:1}]}};
+let Q=store.get('q',{title:'',qs:[{q:'',o:['','','',''],a:0}]}),tab='mk',play=null;
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function link(){const m={t:Q.title,q:Q.qs.filter(x=>x.q&&x.o.filter(Boolean).length>=2).map(x=>[x.q,x.o,x.a])};return location.origin+location.pathname+'#'+b64(m)}
+function mk(){const el=$('#v');
+ el.innerHTML=`<div class="card"><h2>📋 بيانات الاختبار</h2><label>عنوان الاختبار</label><input id="ti" value="${esc(Q.title)}" placeholder="اختبار الفصل الأول"></div>
+ ${Q.qs.map((x,i)=>`<div class="qb"><div class="row sp" style="margin-bottom:8px"><b>سؤال ${i+1}</b><button class="btn bad sm" data-d="${i}">حذف</button></div><input data-i="${i}" data-k="q" placeholder="نص السؤال" value="${esc(x.q)}" style="margin-bottom:10px">${x.o.map((o,j)=>`<div class="op"><input type="radio" name="r${i}" data-i="${i}" data-r="${j}" ${x.a===j?'checked':''} style="width:20px;height:20px;min-height:0;accent-color:var(--ok)" aria-label="الإجابة الصحيحة"><input type="text" data-i="${i}" data-o="${j}" placeholder="اختيار ${j+1}" value="${esc(o)}"></div>`).join('')}<div class="note" style="margin-top:2px">حدد الدايرة جنب الإجابة الصح</div></div>`).join('')}
+ <button class="btn sec" id="aq" style="width:100%;margin-bottom:14px">+ سؤال جديد</button>
+ <div class="card"><h2>🔗 شاركه</h2><p class="note" style="margin-top:-6px">الاختبار كله بيتحط جوه الرابط، مفيش سيرفر ولا تسجيل.</p><div class="row"><button class="btn" id="cp">📋 انسخ الرابط</button><button class="btn sec" id="tr">جرّبه بنفسك</button></div><div id="cnt" class="note"></div></div>`;
+ $('#ti').oninput=e=>{Q.title=e.target.value;sv()};
+ $$('[data-k]').forEach(e=>e.oninput=()=>{Q.qs[e.dataset.i].q=e.value;sv()});
+ $$('[data-o]').forEach(e=>e.oninput=()=>{Q.qs[e.dataset.i].o[e.dataset.o]=e.value;sv()});
+ $$('[data-r]').forEach(e=>e.onchange=()=>{Q.qs[e.dataset.i].a=+e.dataset.r;sv()});
+ $$('[data-d]').forEach(b=>b.onclick=()=>{Q.qs.splice(+b.dataset.d,1);if(!Q.qs.length)Q.qs=[{q:'',o:['','','',''],a:0}];sv();mk()});
+ $('#aq').onclick=()=>{Q.qs.push({q:'',o:['','','',''],a:0});sv();mk();scrollTo(0,document.body.scrollHeight)};
+ $('#cp').onclick=()=>{const n=Q.qs.filter(x=>x.q&&x.o.filter(Boolean).length>=2).length;if(!n){toast('اكتب سؤال واحد على الأقل');return}copy(link())};
+ $('#tr').onclick=()=>{const m=link();if(m.endsWith('#')){toast('اكتب سؤال الأول');return}start(unb(m.split('#')[1]))};sv()}
+function sv(){store.set('q',Q);const n=Q.qs.filter(x=>x.q&&x.o.filter(Boolean).length>=2).length;if($('#cnt'))$('#cnt').textContent=n+' سؤال جاهز · طول الرابط '+link().length+' حرف'}
+function start(m){tab='tk';$$('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.t==='tk'));play={t:m.t,qs:m.q,i:0,s:0,sel:null,w:[]};tk()}
+function tk(){const el=$('#v');
+ if(!play){el.innerHTML='<div class="card empty">افتح رابط اختبار من صاحبه، أو اعمل اختبارك من تبويب "اعمل اختبار".</div>';return}
+ const p=play;if(p.i>=p.qs.length){const pc=Math.round(p.s/p.qs.length*100);el.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:54px">${pc>=80?'🏆':pc>=50?'👏':'💪'}</div><h2 style="justify-content:center;font-size:20px">${esc(p.t||'الاختبار')}</h2><div class="stat big"><small>نتيجتك</small><br><b class="${pc>=50?'ok':'bad'}">${p.s} / ${p.qs.length}</b> <span class="mut">(${pc}%)</span></div>${p.w.length?`<div style="text-align:right;margin-top:14px"><b>راجع الغلط:</b>${p.w.map(w=>`<div class="stat" style="margin-top:8px"><div style="font-weight:700">${esc(w.q)}</div><div class="bad" style="font-size:14px">إجابتك: ${esc(w.y)}</div><div class="ok" style="font-size:14px">الصح: ${esc(w.c)}</div></div>`).join('')}</div>`:'<p class="ok" style="font-weight:700;margin-top:12px">كله صح! ممتاز 🎉</p>'}<button class="btn" id="rp" style="margin-top:14px">إعادة الاختبار</button></div>`;$('#rp').onclick=()=>start({t:p.t,q:p.qs});return}
+ const q=p.qs[p.i];el.innerHTML=`<div class="card"><div class="row sp note" style="margin:0 0 8px"><span>${esc(p.t)}</span><span>${p.i+1} / ${p.qs.length}</span></div><div class="bar" style="margin-bottom:16px"><i style="width:${p.i/p.qs.length*100}%"></i></div><div style="font-size:19px;font-weight:700;line-height:1.8;margin-bottom:16px">${esc(q[0])}</div>${q[1].map((o,j)=>o?`<button class="ch ${p.sel!==null?(j===q[2]?'ok':j===p.sel?'no':''):''}" data-j="${j}" ${p.sel!==null?'disabled':''}>${esc(o)}</button>`:'').join('')}${p.sel!==null?`<button class="btn" id="nx" style="width:100%">${p.i+1<p.qs.length?'السؤال التالي':'شوف النتيجة'}</button>`:''}</div>`;
+ $$('.ch').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;p.sel=j;if(j===q[2])p.s++;else p.w.push({q:q[0],y:q[1][j],c:q[1][q[2]]});tk()});
+ if($('#nx'))$('#nx').onclick=()=>{p.i++;p.sel=null;tk()}}
+tabs($('#tb'),t=>{tab=t;t==='mk'?mk():tk()});
+if(location.hash.length>2){try{start(unb(location.hash.slice(1)))}catch(e){mk()}}else mk();
+</script>
+
+<footer class="f noprint">بياناتك بتتحفظ على جهازك بس · مفيش أي حاجة بتتبعت لسيرفر</footer></div><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous" onload="twemoji.parse(document.body,{folder:'svg',ext:'.svg'})"></script></body></html>
