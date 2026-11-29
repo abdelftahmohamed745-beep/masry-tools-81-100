@@ -1,0 +1,105 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>🧮 حاسبة القسط والتمويل</title><meta name="description" content="القسط الشهري وجدول السداد كامل مع تصدير"><meta name="theme-color" content="#080d1c"><meta property="og:title" content="حاسبة القسط والتمويل"><meta property="og:description" content="القسط الشهري وجدول السداد كامل مع تصدير"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>:root{--bg:#0b1020;--bg2:#121933;--card:#171f3d;--card2:#1d2749;--line:#2a3560;--tx:#eef1ff;--mut:#9aa6d6;--ac:#6c8cff;--ac2:#a78bfa;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--r:18px;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent),radial-gradient(900px 500px at -10% 10%,color-mix(in srgb,var(--ac2) 16%,transparent),transparent),var(--bg);color:var(--tx);min-height:100vh;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+.logo{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent)}
+header.top h1{font-size:20px;margin:0;font-weight:800;line-height:1.3}
+header.top p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
+.back{margin-inline-start:auto;flex:none;color:var(--mut);text-decoration:none;font-size:12.5px;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.back:hover{color:var(--tx);border-color:var(--ac)}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 12px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}.g2.keep{grid-template-columns:1fr 1fr}.g3.keep{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#0e1530;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border .15s,box-shadow .15s;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 25%,transparent)}
+input::placeholder,textarea::placeholder{color:#5d6aa0}
+textarea{resize:vertical;min-height:100px}
+input[type=range]{padding:0;min-height:30px;accent-color:var(--ac)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--ac)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa6d6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:34px}
+.btn{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:12px 18px;min-height:46px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent);transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.sec{background:transparent;color:var(--tx);border:1.5px solid var(--line);box-shadow:none}
+.btn.sec:hover{border-color:var(--ac)}
+.btn.bad{background:linear-gradient(135deg,#f43f5e,#fb7185);box-shadow:none}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.stat{background:#0e1530;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat small{display:block;color:var(--mut);font-size:12.5px}
+.stat b{font-size:22px;font-weight:800;direction:ltr;unicode-bidi:plaintext;display:inline-block}
+.stat.big{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,#0e1530),color-mix(in srgb,var(--ac2) 22%,#0e1530));border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
+.stat.big b{font-size:30px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+.tabs{display:flex;gap:6px;background:#0e1530;border:1px solid var(--line);padding:4px;border-radius:14px;margin-bottom:14px;overflow:auto}
+.tabs button{flex:1;white-space:nowrap;font:inherit;font-weight:700;font-size:14px;border:0;background:transparent;color:var(--mut);padding:9px 12px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12.5px;position:sticky;top:0;background:var(--card2)}
+td.n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-height:420px;border-radius:12px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#fff;color:#111;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.bar{height:10px;border-radius:99px;background:#0e1530;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:92vw;width:440px}
+dialog::backdrop{background:rgba(5,8,20,.7);backdrop-filter:blur(4px)}
+footer.f{text-align:center;color:#5d6aa0;font-size:12px;margin-top:24px}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc;background:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:fd .4s ease both}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+img.emoji{height:1.15em;width:1.15em;vertical-align:-.2em;margin:0 .04em;display:inline-block}
+:root{--ac:#60a5fa;--ac2:#818cf8;--bg:#080d1c}</style></head><body data-id="83"><script>const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const num=v=>{v=String(v??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬,\s]/g,'');const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=(n,d=0)=>(isFinite(n)?n:0).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const egp=(n,d=0)=>fmt(n,d)+' ج.م';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='p'+(document.body.dataset.id||'x');
+const store={get:(k,d)=>{if(location.search.includes('demo')&&window.DEMO&&k in window.DEMO)return window.DEMO[k];try{const v=localStorage.getItem(KEY+':'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(KEY+':'+k,JSON.stringify(v))}catch(e){}}};
+let _t;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(_t);_t=setTimeout(()=>t.classList.remove('show'),1800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('تم النسخ ✓')}
+function download(name,content,type='text/plain'){const b=new Blob(['\ufeff'+content],{type:type+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function tabs(el,cb){$$('button',el).forEach(b=>b.onclick=()=>{$$('button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b.dataset.t)})}
+function bindInputs(root,fn){$$('input,select,textarea',root).forEach(i=>i.addEventListener('input',fn))}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function today(){return ymd(new Date())}
+</script><div class="wrap fade"><header class="top"><div class="logo">🧮</div><div><h1>حاسبة القسط والتمويل</h1><p>القسط الشهري وجدول السداد كامل مع تصدير</p></div><a class="back noprint" href="../">كل الأدوات</a></header>
+<div class="card"><h2>📋 بيانات التمويل</h2>
+<div class="grid g2">
+<div><label>قيمة التمويل (ج.م)</label><input id="a" inputmode="decimal" value="300000"></div>
+<div><label>مقدم (ج.م)</label><input id="d" inputmode="decimal" value="0"></div>
+<div><label>نسبة الفائدة السنوية %</label><input id="r" inputmode="decimal" value="24"></div>
+<div><label>المدة (شهور)</label><input id="n" inputmode="numeric" value="36"></div>
+<div><label>نوع الفائدة</label><select id="k"><option value="dec">متناقصة (بنوك)</option><option value="flat">ثابتة على أصل المبلغ</option></select></div>
+<div><label>مصاريف إدارية %</label><input id="fee" inputmode="decimal" value="0"></div>
+</div><div class="row" style="margin-top:12px"><button class="btn sec sm" data-n="12">12 شهر</button><button class="btn sec sm" data-n="24">24</button><button class="btn sec sm" data-n="36">36</button><button class="btn sec sm" data-n="60">60</button><button class="btn sec sm" data-n="84">84</button></div></div>
+<div class="card" id="res"></div>
+<div class="card"><h2>🥧 المدفوع والأرباح</h2><div class="bar" style="height:18px"><i id="pb" style="width:50%"></i></div><div class="row sp note"><span id="l1"></span><span id="l2"></span></div></div>
+<div class="card"><div class="row sp" style="margin-bottom:10px"><h2 style="margin:0">🗓️ جدول السداد</h2><button class="btn sm sec" id="csv">تصدير CSV</button></div><div class="scroll"><table><thead><tr><th>#</th><th>القسط</th><th>أصل</th><th>فائدة</th><th>المتبقي</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<script>
+let rows=[];
+function run(){const P=Math.max(0,num($('#a').value)-num($('#d').value)),r=num($('#r').value)/1200,n=Math.max(1,Math.round(num($('#n').value))),flat=$('#k').value==='flat',fee=num($('#fee').value)/100*P;
+ let pmt;rows=[];let bal=P,ti=0;
+ if(flat){const intr=P*num($('#r').value)/100*n/12;pmt=(P+intr)/n;for(let i=1;i<=n;i++){const it=intr/n,pr=P/n;bal-=pr;ti+=it;rows.push([i,pmt,pr,it,Math.max(0,bal)])}}
+ else{pmt=r?P*r/(1-Math.pow(1+r,-n)):P/n;for(let i=1;i<=n;i++){const it=bal*r,pr=pmt-it;bal-=pr;ti+=it;rows.push([i,pmt,pr,it,Math.max(0,bal)])}}
+ const tot=P+ti+fee;
+ $('#res').innerHTML=`<div class="stat big"><small>القسط الشهري</small><br><b>${fmt(pmt,2)}</b> <span class="mut">ج.م</span></div><div class="grid g3 keep" style="margin-top:12px"><div class="stat"><small>إجمالي الفوايد</small><b class="bad">${fmt(ti)}</b></div><div class="stat"><small>مصاريف</small><b>${fmt(fee)}</b></div><div class="stat"><small>إجمالي المدفوع</small><b>${fmt(tot)}</b></div></div>`;
+ const ip=tot?ti/tot*100:0;$('#pb').style.width=(100-ip)+'%';$('#l1').textContent='الأصل '+fmt(100-ip,0)+'%';$('#l2').textContent='فوايد ومصاريف '+fmt(ip,0)+'%';
+ $('#tb').innerHTML=rows.map(x=>`<tr><td>${x[0]}</td><td class="n">${fmt(x[1],2)}</td><td class="n">${fmt(x[2],2)}</td><td class="n">${fmt(x[3],2)}</td><td class="n">${fmt(x[4],2)}</td></tr>`).join('')}
+bindInputs(document,run);$$('[data-n]').forEach(b=>b.onclick=()=>{$('#n').value=b.dataset.n;run()});
+$('#csv').onclick=()=>download('جدول-السداد.csv','القسط,الشهر,الأصل,الفائدة,المتبقي\n'.split(',').slice(0,0).join('')+'الشهر,القسط,الأصل,الفائدة,المتبقي\n'+rows.map(r=>r.map((v,i)=>i?v.toFixed(2):v).join(',')).join('\n'),'text/csv');
+run();
+</script>
+
+<footer class="f noprint">بياناتك بتتحفظ على جهازك بس · مفيش أي حاجة بتتبعت لسيرفر</footer></div><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous" onload="twemoji.parse(document.body,{folder:'svg',ext:'.svg'})"></script></body></html>
