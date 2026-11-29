@@ -106,7 +106,7 @@ $$('[data-f]').forEach(e=>{e.value=D[e.dataset.f]||'';e.oninput=()=>{D[e.dataset
 $$('.sw').forEach(s=>s.onclick=()=>{D.color=s.dataset.c;draw()});
 $$('[data-add]').forEach(b=>b.onclick=()=>{D[b.dataset.add].push({a:'',b:'',c:'',d:''});lst(b.dataset.add)});
 tabs($('#tb'),t=>{const pv=t==='pv';$('#ed').style.display=pv?'none':'';$('#pv').style.display=pv?'':'none';if(pv)scrollTo(0,0)});
-lst('exp');lst('edu');draw();
+lst('exp');lst('edu');draw();if(location.hash==='#pv')$('[data-t=pv]').click();
 </script>
 
 <footer class="f noprint">بياناتك بتتحفظ على جهازك بس · مفيش أي حاجة بتتبعت لسيرفر</footer></div><script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous" onload="twemoji.parse(document.body,{folder:'svg',ext:'.svg'})"></script></body></html>
